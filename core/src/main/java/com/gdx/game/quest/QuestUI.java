@@ -157,7 +157,7 @@ public class QuestUI extends Window {
             task.setTaskComplete();
         }
 
-        // 퀘스트 완료 처리
+        // 퀘스트 완료 처리 로직
         graph.setQuestComplete(true);
 
         // 완료 대화 호출 (ConversationUI는 반드시 초기화되어 있어야 함)
