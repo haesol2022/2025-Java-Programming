@@ -1,3 +1,6 @@
+
+# GdxGame을 기반으로 한 자바 기말 프로젝트입니다.
+
 # GdxGame
 ![build workflow](https://github.com/hdescottes/GdxGame/actions/workflows/build.yml/badge.svg)
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/hdescottes/GdxGame)
