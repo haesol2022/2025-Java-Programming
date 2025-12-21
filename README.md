@@ -60,23 +60,6 @@ graph TD;
     GLADIATOR-->WEAPON_MASTER;
 ```
 
--------
-## Demo
-<p style="text-align:center">
-  <img src="desktop/src/main/resources/demo/demo.gif" width="396" height="315">
-</p>
-<p style="text-align:center">gameplay demo</p>
-<p style="text-align:center">
-  <img src="desktop/src/main/resources/demo/battle_demo.gif" width="396" height="315">
-</p>
-<p style="text-align:center">battle demo</p>
-<p style="text-align:center">
-  <img src="desktop/src/main/resources/demo/demo_new_DA.gif" width="396" height="315">
-  <img src="desktop/src/main/resources/demo/demo_new_DA_battle.gif" width="396" height="315">
-</p>
-<p style="text-align:center">demo with the new DA (can't show it on a public repo)</p>
-
--------
 ## Game idea
 - [ ] add sounds & sounds settings
 
