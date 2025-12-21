@@ -36,7 +36,9 @@ public class BattleUITest {
 
         BattleState battleState = new BattleState();
         BattleInventoryUI battleInventoryUI = new BattleInventoryUI();
-        BattleUI battleUI = new BattleUI(battleState, battleInventoryUI);
+        BattleHUD battleHUD = mock(BattleHUD.class); // ✅ BattleHUD 목 객체 생성
+        BattleUI battleUI = new BattleUI(battleHUD, battleState, battleInventoryUI); // ✅ 올바른 생성자 호출
+
 
         assertThat(battleUI).isNotNull();
         assertThat(battleUI.getChildren()).hasSize(2);

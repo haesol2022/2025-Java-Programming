@@ -2,9 +2,19 @@
   "conversations": {
     "1": {
       "id": 1,
-      "dialog": "Thank you!"
+      "dialog": "고맙다! 부탁한 걸 끝냈구나."
     }
   },
-  "associatedChoices": {},
+  "associatedChoices": {
+    "1": [
+      {
+        "class": "com.gdx.game.dialog.ConversationChoice",
+        "sourceId": 1,
+        "destinationId": 0,
+        "choicePhrase": "떠나기",
+        "conversationCommandEvent": "EXIT_CONVERSATION"
+      }
+    ]
+  },
   "currentConversationID": 1
 }

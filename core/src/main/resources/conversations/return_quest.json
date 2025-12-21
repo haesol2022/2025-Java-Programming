@@ -2,15 +2,15 @@
   "conversations": {
     "1": {
       "id": 1,
-      "dialog": "Have you finished my quest?"
+      "dialog": "내 부탁한 퀘스트를 끝냈니?"
     },
     "2": {
       "id": 2,
-      "dialog": "Ok"
+      "dialog": "알겠어."
     },
     "3": {
       "id": 3,
-      "dialog": "Ok"
+      "dialog": "알겠어."
     }
   },
   "associatedChoices": {
@@ -19,14 +19,14 @@
         "class": "com.gdx.game.dialog.ConversationChoice",
         "sourceId": 1,
         "destinationId": 2,
-        "choicePhrase": "Yes",
+        "choicePhrase": "응, 다 끝냈어.",
         "conversationCommandEvent": "RETURN_QUEST"
       },
       {
         "class": "com.gdx.game.dialog.ConversationChoice",
         "sourceId": 1,
         "destinationId": 3,
-        "choicePhrase": "No",
+        "choicePhrase": "아직 못 했어.",
         "conversationCommandEvent": "EXIT_CONVERSATION"
       }
     ]

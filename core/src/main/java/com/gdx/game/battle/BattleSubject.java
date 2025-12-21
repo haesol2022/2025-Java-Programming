@@ -19,14 +19,14 @@ public class BattleSubject {
         observers.removeValue(battleObserver, true);
     }
 
-    protected void notify(final Entity entity, BattleObserver.BattleEvent event) {
-        for(BattleObserver observer: observers) {
+    protected void notifyObservers(final Entity entity, BattleObserver.BattleEvent event) {
+        for (BattleObserver observer : observers) {
             observer.onNotify(entity, event);
         }
     }
 
-    protected void notify(final String drop, InventoryObserver.InventoryEvent event) {
-        for(BattleObserver observer: observers) {
+    protected void notifyObservers(final String drop, InventoryObserver.InventoryEvent event) {
+        for (BattleObserver observer : observers) {
             observer.onNotify(drop, event);
         }
     }

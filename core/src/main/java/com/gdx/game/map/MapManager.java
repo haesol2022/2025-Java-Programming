@@ -128,6 +128,25 @@ public class MapManager implements ProfileObserver {
         }
     }
 
+    public void handlePlayerEscape() {
+        LOGGER.debug("[도망 처리] 플레이어 전투 탈출");
+
+        if (currentMap != null) {
+            // 현재 맵 재로드
+            loadMap(currentMap.getCurrentMapType());
+
+            // 플레이어 시작 위치로 복귀
+            Vector2 startPos = currentMap.getPlayerStart();
+            if (startPos != null && player != null) {
+                player.getCurrentPosition().set(startPos);
+            }
+        }
+
+        mapChanged = true; // 맵 변경 플래그
+    }
+
+
+
     public void setClosestStartPositionFromScaledUnits(Vector2 position) {
         currentMap.setClosestStartPositionFromScaledUnits(position);
     }

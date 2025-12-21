@@ -11,6 +11,11 @@ public class EntityConfig {
     private Entity.State state = Entity.State.IDLE;
     private Entity.Direction direction = Entity.Direction.DOWN;
     private String entityID;
+    private String displayName;  // 추가
+
+    public String getDisplayName() { return displayName; }
+    public void setDisplayName(String displayName) { this.displayName = displayName; } // 혹시나 직업 변경을 위해
+
     private String entityStatus;
     private String conversationConfigPath;
     private String classTreePath;
@@ -20,6 +25,7 @@ public class EntityConfig {
     private String itemTypeID;
     private ObjectMap<String, String> entityProperties;
     private Array<Drop> drops;
+
 
     public enum EntityProperties {
         ENTITY_HEALTH_POINTS,
@@ -35,7 +41,7 @@ public class EntityConfig {
         NONE
     }
 
-    EntityConfig() {
+    public EntityConfig() {
         animationConfig = new Array<>();
         inventory = new Array<>();
         entityProperties = new ObjectMap<>();

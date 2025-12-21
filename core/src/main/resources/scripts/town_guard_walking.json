@@ -1,5 +1,6 @@
 {
   "entityID": "TOWN_GUARD",
+  "displayName": "마을 경비병",
   "entityStatus": "GUARD",
   "state": "IDLE",
   "direction": "DOWN",

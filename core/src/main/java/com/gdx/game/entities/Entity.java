@@ -191,29 +191,48 @@ public class Entity {
 
 	public static EntityConfig getEntityConfig(String configFilePath) {
 		Json json = new Json();
-		return json.fromJson(EntityConfig.class, Gdx.files.internal(configFilePath));
+		EntityConfig config = json.fromJson(EntityConfig.class, Gdx.files.internal(configFilePath));
+
+		// 디버그 로그 추가
+		Gdx.app.log("EntityConfigLoad",
+				"path=" + configFilePath +
+						", id=" + config.getEntityID() +
+						", displayName=" + config.getDisplayName());
+
+		return config;
 	}
 
 	public static Array<EntityConfig> getEntityConfigs(String configFilePath) {
 		Json json = new Json();
 		Array<EntityConfig> configs = new Array<>();
 
-    	ArrayList<JsonValue> list = json.fromJson(ArrayList.class, Gdx.files.internal(configFilePath));
+		ArrayList<JsonValue> list = json.fromJson(ArrayList.class, Gdx.files.internal(configFilePath));
 
 		for(JsonValue jsonVal : list) {
-			configs.add(json.readValue(EntityConfig.class, jsonVal));
+			EntityConfig c = json.readValue(EntityConfig.class, jsonVal);
+			configs.add(c);
+
+			// 여기에도 로그 추가
+			Gdx.app.log("EntityConfigLoad",
+					"path=" + configFilePath +
+							", id=" + c.getEntityID() +
+							", displayName=" + c.getDisplayName());
 		}
 
 		return configs;
 	}
 
 	public static EntityConfig loadEntityConfigByPath(String entityConfigPath) {
-		EntityConfig entityConfig = Entity.getEntityConfig(entityConfigPath);
-		EntityConfig serializedConfig = ProfileManager.getInstance().getProperty(entityConfig.getEntityID(), EntityConfig.class);
+		EntityConfig baseConfig = Entity.getEntityConfig(entityConfigPath);
+		EntityConfig serializedConfig = ProfileManager.getInstance().getProperty(baseConfig.getEntityID(), EntityConfig.class);
 
 		if (serializedConfig == null) {
-			return entityConfig;
+			return baseConfig;
 		} else {
+			// 새 필드(displayName 등)는 JSON 값 유지
+			if (serializedConfig.getDisplayName() == null) {
+				serializedConfig.setDisplayName(baseConfig.getDisplayName());
+			}
 			return serializedConfig;
 		}
 	}

@@ -1,5 +1,5 @@
 {
-  "questTitle": "Give Me My Baby Back!",
+  "questTitle": "내 아기를 되찾아 줘!",
   "questID": 3,
   "goldReward": 20,
   "xpReward": 605,
@@ -25,7 +25,7 @@
         }
       },
       "id": 2,
-      "taskPhrase": "Please find my missing baby!",
+      "taskPhrase": "사라진 내 아기를 찾아 주세요.",
       "questType": "FETCH"
     },
     "1": {
@@ -44,7 +44,7 @@
         }
       },
       "id": 1,
-      "taskPhrase": "Give me my baby!",
+      "taskPhrase": "내 아기를 돌려 주세요.",
       "questType": "RETURN"
     }
   },

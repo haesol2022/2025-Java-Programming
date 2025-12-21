@@ -1,5 +1,6 @@
 {
 	"entityID": "TOWN_BLACKSMITH",
+	"displayName": "대장장이",
 	"entityStatus": "VILLAGER",
 	"state": "IMMOBILE",
 	"direction": "DOWN",

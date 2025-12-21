@@ -1,5 +1,6 @@
 {
 	"entityID": "GRAPPLER",
+	"displayName": "격투가",
 	"entityStatus": "PLAYER",
 	"state": "IDLE",
 	"direction": "DOWN",

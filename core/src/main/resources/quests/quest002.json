@@ -1,5 +1,5 @@
 {
-  "questTitle": "Herbs for Mother",
+  "questTitle": "어머니를 위한 약초",
   "questID": 2,
   "goldReward": 20,
   "xpReward": 20,
@@ -25,7 +25,7 @@
         }
       },
       "id": 2,
-      "taskPhrase": "Please collect 5 herbs for my sick mother",
+      "taskPhrase": "아픈 어머니를 위해 약초를 구해다 주세요.",
       "questType": "FETCH"
     },
     "1": {
@@ -44,7 +44,7 @@
         }
       },
       "id": 1,
-      "taskPhrase": "Come back to me with the herbs",
+      "taskPhrase": "약초를 가지고 나에게 돌아와 주세요.",
       "questType": "RETURN"
     }
   },

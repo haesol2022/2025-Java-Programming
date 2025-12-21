@@ -30,6 +30,8 @@ public class MenuNewGameScreen extends BaseScreen {
     private Dialog overwriteDialog;
     private BaseScreen previousScreen;
     private float stateTime;
+    private Label.LabelStyle koreanLabelStyle;
+    private TextField.TextFieldStyle koreanTfStyle;
 
     public MenuNewGameScreen(GdxGame gdxGame, BaseScreen previousScreen, ResourceManager resourceManager) {
         super(gdxGame, resourceManager);
@@ -38,8 +40,19 @@ public class MenuNewGameScreen extends BaseScreen {
 
         resourceManager.setMenuNewGameScreen(true);
 
-        Label profileName = new Label("Enter Profile Name: ", ResourceManager.skin);
-        profileText = new TextField("default", ResourceManager.skin);
+        // 한글 폰트 스타일 생성
+        Label.LabelStyle baseLabelStyle = ResourceManager.skin.get(Label.LabelStyle.class);
+        TextField.TextFieldStyle baseTfStyle = ResourceManager.skin.get(TextField.TextFieldStyle.class);
+
+        koreanLabelStyle = new Label.LabelStyle(baseLabelStyle);
+        koreanLabelStyle.font = resourceManager.koreanFont;
+
+        koreanTfStyle = new TextField.TextFieldStyle(baseTfStyle);
+        koreanTfStyle.font = resourceManager.koreanFont;
+        koreanTfStyle.messageFont = resourceManager.koreanFont;
+
+        Label profileName = new Label("프로필 이름을 입력해 주세요 : ", koreanLabelStyle);
+        profileText = new TextField("default", koreanTfStyle);
         profileText.setMaxLength(20);
 
         newTable = createTable();
@@ -47,7 +60,8 @@ public class MenuNewGameScreen extends BaseScreen {
         topTable = createTable();
         topTable.setFillParent(true);
         topTable.add(profileName).center();
-        topTable.add(profileText).center();
+        topTable.row();
+        topTable.add(profileText).center().width(300);
 
         bottomTable = createTable();
         bottomTable.setWidth(Gdx.graphics.getWidth());
@@ -62,8 +76,9 @@ public class MenuNewGameScreen extends BaseScreen {
     }
 
     private void createOverwriteDialog() {
-        overwriteDialog = new Dialog("Overwrite?", ResourceManager.skin);
-        Label overwriteLabel = new Label("Overwrite existing profile name?", ResourceManager.skin);
+        overwriteDialog = new Dialog("", ResourceManager.skin);
+
+        Label overwriteLabel = new Label("동일한 이름의 프로필이 있습니다.\n덮어쓸까요?", koreanLabelStyle);
 
         overwriteDialog.setKeepWithinStage(true);
         overwriteDialog.setModal(true);
@@ -82,12 +97,14 @@ public class MenuNewGameScreen extends BaseScreen {
             public void clicked(InputEvent even, float x, float y) {
                 previousScreen.dispose();
 
-                String messageText = profileText.getText();
-                //check to see if the current profile matches one that already exists
+                String messageText = profileText.getText().trim();
+                if (messageText.isEmpty()) {
+                    messageText = "default";
+                }
+
                 boolean exists = ProfileManager.getInstance().doesProfileExist(messageText);
 
                 if (exists) {
-                    //Pop up dialog for Overwrite
                     overwriteDialog.show(newStage);
                 } else {
                     ProfileManager.getInstance().writeProfileToStorage(messageText,"",false);
@@ -96,7 +113,6 @@ public class MenuNewGameScreen extends BaseScreen {
 
                     ArrayList<TransitionEffect> effects = new ArrayList<>();
                     effects.add(new FadeOutTransitionEffect(1f));
-                    //effects.add(new FadeInTransitionEffect(1f)); TODO: Issue with fadein effect
                     setScreenWithTransition((BaseScreen) gdxGame.getScreen(), gdxGame.getCharacterSelectionScreen(), effects);
                 }
             }
@@ -124,7 +140,10 @@ public class MenuNewGameScreen extends BaseScreen {
         overwriteButton.addListener(new ClickListener() {
             @Override
             public void clicked (InputEvent event, float x, float y) {
-                String messageText = profileText.getText();
+                String messageText = profileText.getText().trim();
+                if (messageText.isEmpty()) {
+                    messageText = "default";
+                }
                 ProfileManager.getInstance().writeProfileToStorage(messageText, "", true);
                 ProfileManager.getInstance().setCurrentProfile(messageText);
                 ProfileManager.getInstance().setIsNewProfile(true);
@@ -132,10 +151,8 @@ public class MenuNewGameScreen extends BaseScreen {
 
                 ArrayList<TransitionEffect> effects = new ArrayList<>();
                 effects.add(new FadeOutTransitionEffect(1f));
-                //effects.add(new FadeInTransitionEffect(1f)); TODO: Issue with fadein effect
                 setScreenWithTransition((BaseScreen) gdxGame.getScreen(), gdxGame.getCharacterSelectionScreen(), effects);
             }
-
         });
     }
 
@@ -168,7 +185,7 @@ public class MenuNewGameScreen extends BaseScreen {
             previousScreen.render(stateTime);
         }
 
-        show();
+        // show() 호출 제거
         newStage.act(delta);
         newStage.draw();
     }
@@ -177,6 +194,8 @@ public class MenuNewGameScreen extends BaseScreen {
     public void dispose() {
         super.dispose();
         newTable.remove();
+        topTable.remove();
+        bottomTable.remove();
     }
 
     @Override

@@ -2,15 +2,15 @@
   "conversations": {
     "1": {
       "id": 1,
-      "dialog": "Would you like to pick up the item?"
+      "dialog": "이 아이템을 가져가볼래?"
     },
     "2": {
       "id": 2,
-      "dialog": "Ok"
+      "dialog": "알겠어."
     },
     "3": {
       "id": 3,
-      "dialog": "Ok"
+      "dialog": "알겠어."
     }
   },
   "associatedChoices": {
@@ -19,14 +19,14 @@
         "class": "com.gdx.game.dialog.ConversationChoice",
         "sourceId": 1,
         "destinationId": 2,
-        "choicePhrase": "Yes",
+        "choicePhrase": "응",
         "conversationCommandEvent": "ADD_ENTITY_TO_INVENTORY"
       },
       {
         "class": "com.gdx.game.dialog.ConversationChoice",
         "sourceId": 1,
         "destinationId": 3,
-        "choicePhrase": "No",
+        "choicePhrase": "아니",
         "conversationCommandEvent": "EXIT_CONVERSATION"
       }
     ]

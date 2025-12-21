@@ -12,6 +12,7 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Json;
 import com.gdx.game.entities.EntityConfig;
+import com.gdx.game.entities.EntityFactory;
 import com.gdx.game.manager.ResourceManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -33,20 +34,34 @@ public class ConversationUI extends Window {
     private TextButton closeButton;
 
     private Json json;
-
     private Random random = new Random();
 
-    public ConversationUI() {
+    private final ResourceManager resourceManager;
+
+    public ConversationUI(ResourceManager resourceManager) {
         super("dialog", ResourceManager.skin);
+        this.resourceManager = resourceManager;
 
         json = new Json();
         graph = new ConversationGraph();
 
-        //create
-        dialogText = new Label("No Conversation", ResourceManager.skin);
+        // 한글용 LabelStyle
+        Label.LabelStyle dialogStyle = new Label.LabelStyle();
+        dialogStyle.font = this.resourceManager.koreanFont;
+
+        // 한글용 ListStyle
+        List.ListStyle listStyle = new List.ListStyle();
+        listStyle.font = this.resourceManager.koreanFont;
+        listStyle.fontColorSelected = ResourceManager.skin.getColor("white");
+        listStyle.fontColorUnselected = ResourceManager.skin.getColor("white");
+        listStyle.selection = ResourceManager.skin.getDrawable("default-round");
+
+        // create
+        dialogText = new Label("No Conversation", dialogStyle);
         dialogText.setWrap(true);
         dialogText.setAlignment(Align.center);
-        listItems = new List<ConversationChoice>(ResourceManager.skin);
+
+        listItems = new List<ConversationChoice>(listStyle);
 
         closeButton = new TextButton("X", ResourceManager.skin);
         closeButton.setName("closeButton");
@@ -59,7 +74,7 @@ public class ConversationUI extends Window {
         scrollPane.setForceScroll(true, false);
         scrollPane.setScrollBarPositions(false, true);
 
-        //layout
+        // layout
         this.add();
         this.add(closeButton);
         this.row();
@@ -69,10 +84,14 @@ public class ConversationUI extends Window {
         this.row();
         this.add(scrollPane).pad(10,10,10,10);
 
-        //this.debug();
         this.pack();
 
-        //Listeners
+        // 타이틀 Label에도 한글 폰트 적용
+        Label.LabelStyle titleStyle = new Label.LabelStyle(this.getTitleLabel().getStyle());
+        titleStyle.font = this.resourceManager.koreanFont;
+        this.getTitleLabel().setStyle(titleStyle);
+
+        // Listeners
         listItems.addListener(new ClickListener() {
             @Override
             public void clicked (InputEvent event, float x, float y) {
@@ -99,12 +118,14 @@ public class ConversationUI extends Window {
     }
 
     public void loadConversation(EntityConfig entityConfig) {
+        Gdx.app.log("ConversationUI", "loadConversation called with id=" + entityConfig.getEntityID());
+
         String fullFilenamePath = entityConfig.getConversationConfigPath();
-		this.getTitleLabel().setText("");
+        this.getTitleLabel().setText("");
 
         clearDialog();
 
-        if(FOE.equalsIgnoreCase(entityConfig.getEntityStatus())){
+        if (FOE.equalsIgnoreCase(entityConfig.getEntityStatus())) {
             LOGGER.debug("The NPC is an Enemy");
             return;
         }
@@ -114,12 +135,29 @@ public class ConversationUI extends Window {
         }
 
         currentEntityID = entityConfig.getEntityID();
-        this.getTitleLabel().setText(entityConfig.getEntityID());
 
-        ConversationGraph graph = json.fromJson(ConversationGraph.class, Gdx.files.internal(fullFilenamePath));
+        EntityFactory.EntityName nameEnum = null;
+        try {
+            nameEnum = EntityFactory.EntityName.valueOf(currentEntityID);
+        } catch (IllegalArgumentException e) {
+            Gdx.app.log("ConversationUI",
+                    "DisplayName lookup failed for " + currentEntityID + ": " + e.getMessage());
+        }
 
-        // if the npc has nothing to say, use a random courtesy phrases
-        if(graph.getCurrentConversationID() == null){
+        String nameToShow;
+        if (nameEnum != null) {
+            nameToShow = EntityFactory.getInstance().getDisplayName(nameEnum);
+        } else {
+            nameToShow = currentEntityID;
+        }
+
+        Gdx.app.log("ConversationUI", "Setting title to: " + nameToShow);
+        this.getTitleLabel().setText(nameToShow);
+
+        ConversationGraph graph = json.fromJson(ConversationGraph.class,
+                Gdx.files.internal(fullFilenamePath));
+
+        if (graph.getCurrentConversationID() == null) {
             int randomNumber = random.nextInt(graph.getConversations().size()) + 1;
             graph.setCurrentConversationID(String.valueOf(randomNumber));
         }
@@ -130,12 +168,14 @@ public class ConversationUI extends Window {
     public void loadResume(EntityConfig entityConfig, Array<String> drops) {
         String fullResumePath = entityConfig.getResumeConfigPath();
         String resume = fullResumePath
-                .replace("<xp>", entityConfig.getEntityProperties().get(EntityConfig.EntityProperties.ENTITY_XP_REWARD.name()))
-                .replace("<gold>", entityConfig.getEntityProperties().get(EntityConfig.EntityProperties.ENTITY_GP_REWARD.name()));
+                .replace("<xp>", entityConfig.getEntityProperties()
+                        .get(EntityConfig.EntityProperties.ENTITY_XP_REWARD.name()))
+                .replace("<gold>", entityConfig.getEntityProperties()
+                        .get(EntityConfig.EntityProperties.ENTITY_GP_REWARD.name()));
         if (!drops.isEmpty()) {
             String newLine = System.getProperty("line.separator");
             for (String drop : drops) {
-                String dropResume = "Obtained : " + drop;
+                String dropResume = "획득 : " + drop;
                 resume = resume.concat(newLine).concat(dropResume);
             }
         }
@@ -149,8 +189,7 @@ public class ConversationUI extends Window {
 
     public void loadUpgradeClass(String playerClass) {
         clearDialog();
-
-        String resume = "Your character class was upgraded to " + playerClass;
+        String resume = "당신의 직업이 " + playerClass + "(으)로 업그레이드되었습니다!";
         dialogText.setText(resume);
         LOGGER.info("Class upgraded to {}", playerClass);
     }
@@ -176,7 +215,7 @@ public class ConversationUI extends Window {
         }
         graph.setCurrentConversation(conversationID);
         dialogText.setText(conversation.getDialog());
-        ArrayList<ConversationChoice> choices =  graph.getCurrentChoices();
+        ArrayList<ConversationChoice> choices = graph.getCurrentChoices();
         if (choices == null) {
             return;
         }
@@ -188,5 +227,4 @@ public class ConversationUI extends Window {
         dialogText.setText("");
         listItems.clearItems();
     }
-
 }

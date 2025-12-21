@@ -2,15 +2,15 @@
   "conversations": {
     "1": {
       "id": 1,
-      "dialog": "Can you please help me mister? My mother is sick but I can't find the herbs she needs around town!"
+      "dialog": "아저씨... 제발 저 좀 도와주실 수 있어요? 엄마가 아픈데 마을 주변에서 필요한 약초를 못 찾겠어요..."
     },
     "2": {
       "id": 2,
-      "dialog": "Ok"
+      "dialog": "알겠어. 내가 한 번 약초를 찾아볼게!"
     },
     "3": {
       "id": 3,
-      "dialog": "Ok"
+      "dialog": "미안해. 지금은 너무 바빠."
     }
   },
   "associatedChoices": {
@@ -19,14 +19,14 @@
         "class": "com.gdx.game.dialog.ConversationChoice",
         "sourceId": 1,
         "destinationId": 2,
-        "choicePhrase": "Yes, of course I will help you!",
+        "choicePhrase": "물론이지, 내가 도와줄게!",
         "conversationCommandEvent": "ACCEPT_QUEST"
       },
       {
         "class": "com.gdx.game.dialog.ConversationChoice",
         "sourceId": 1,
         "destinationId": 3,
-        "choicePhrase": "No, sorry, I can't help you.",
+        "choicePhrase": "미안하지만, 도와줄 수 없겠어.",
         "conversationCommandEvent": "EXIT_CONVERSATION"
       }
     ]

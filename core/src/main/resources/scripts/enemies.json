@@ -46,11 +46,11 @@
 		"drops": [
 			{
 				"itemTypeID": "HERB001",
-				"probability": 0.6
+				"probability": 1.0
 			},
 			{
 				"itemTypeID": "FUR001",
-				"probability": 0.4
+				"probability": 0.0
 			}
 		],
 		"animationConfig": [

@@ -1,5 +1,6 @@
 {
 	"entityID": "MAGE",
+	"displayName": "마법사",
 	"entityStatus": "PLAYER",
 	"state": "IDLE",
 	"direction": "DOWN",

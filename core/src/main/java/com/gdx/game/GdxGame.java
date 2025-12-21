@@ -44,6 +44,9 @@ public class GdxGame extends Game {
 		batch = new SpriteBatch();
 		resourceManager = new ResourceManager();
 
+		// ConversationUI 초기화
+		resourceManager.initConversationUI();
+
 		menuScreen = new MenuScreen(this, resourceManager);
 		characterSelectionScreen = new CharacterSelectionScreen(this, resourceManager);
 

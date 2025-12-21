@@ -76,9 +76,10 @@ public class PlayerHUD implements Screen, AudioSubject, ProfileObserver, ClassOb
 
     private Actor stageKeyboardFocus;
 
-    private static final String INVENTORY_FULL = "Your inventory is full!";
+    private static final String INVENTORY_FULL = "인벤토리가 가득 찼어요!";
 
-    public PlayerHUD(Camera cameraHUD, Entity entityPlayer, MapManager mapMgr) {
+    public PlayerHUD(Camera cameraHUD, Entity entityPlayer, MapManager mapMgr, ResourceManager resourceManager) {
+
         player = entityPlayer;
         mapManager = mapMgr;
         Viewport viewport = new ScreenViewport(cameraHUD);
@@ -118,14 +119,14 @@ public class PlayerHUD implements Screen, AudioSubject, ProfileObserver, ClassOb
         inventoryUI.setVisible(false);
         inventoryUI.setPosition(statusUI.getWidth(), 0);
 
-        conversationUI = new ConversationUI();
+        conversationUI = new ConversationUI(resourceManager);
         conversationUI.setMovable(true);
         conversationUI.setVisible(false);
         conversationUI.setPosition(stage.getWidth() / 2, 0);
         conversationUI.setWidth(stage.getWidth() / 2);
         conversationUI.setHeight(stage.getHeight() / 2);
 
-        notificationUI = new ConversationUI();
+        notificationUI = new ConversationUI(resourceManager);
         notificationUI.removeActor(notificationUI.findActor("scrollPane"));
         notificationUI.getCloseButton().setVisible(false);
         notificationUI.getCloseButton().setTouchable(Touchable.disabled);
@@ -148,7 +149,7 @@ public class PlayerHUD implements Screen, AudioSubject, ProfileObserver, ClassOb
         storeInventoryUI.setVisible(false);
         storeInventoryUI.setPosition(0, 0);
 
-        questUI = new QuestUI();
+        questUI = new QuestUI(resourceManager);
         questUI.setMovable(false);
         questUI.setVisible(false);
         questUI.setKeepWithinStage(false);
@@ -607,7 +608,8 @@ public class PlayerHUD implements Screen, AudioSubject, ProfileObserver, ClassOb
     }
 
     private void createStatsUpUI(int nbrLevelUp) {
-        statsUpUI = new StatsUpUI(nbrLevelUp);
+
+        statsUpUI = new StatsUpUI(nbrLevelUp, ResourceManager.koreanFont);
         statsUpUI.setPosition(stage.getWidth() / 4, stage.getHeight() / 4);
         statsUpUI.setKeepWithinStage(false);
         statsUpUI.setWidth(stage.getWidth() / 2);

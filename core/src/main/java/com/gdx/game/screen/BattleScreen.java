@@ -53,7 +53,7 @@ public class BattleScreen extends BaseScreen implements BattleObserver {
         camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         viewport = new StretchViewport(camera.viewportWidth, camera.viewportHeight, camera);
         battleStage = new Stage(viewport, gdxGame.getBatch());
-        battleHUD = new BattleHUD(mapManager, battleStage, battleState);
+        battleHUD = new BattleHUD(mapManager, battleStage, battleState, resourceManager);
 
         multiplexer = new InputMultiplexer();
         multiplexer.addProcessor(battleHUD.getBattleHUDStage());

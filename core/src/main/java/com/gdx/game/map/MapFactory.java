@@ -1,5 +1,6 @@
 package com.gdx.game.map;
 
+import com.gdx.game.map.worldMap.HouseMap;
 import com.gdx.game.map.worldMap.ToppleRoad1;
 import com.gdx.game.map.worldMap.Topple;
 
@@ -11,7 +12,8 @@ public class MapFactory {
 
     public enum MapType {
         TOPPLE_ROAD_1,
-        TOPPLE
+        TOPPLE,
+        HOUSE_MAP
     }
 
     public static Hashtable<MapType, Map> getMapTable() {
@@ -35,6 +37,14 @@ public class MapFactory {
                     mapTable.put(MapType.TOPPLE, map);
                 }
                 break;
+            case HOUSE_MAP:
+                map = mapTable.get(MapType.HOUSE_MAP);
+                if (map == null) {
+                    map = new HouseMap();  // ← 새 집 맵 클래스
+                    mapTable.put(MapType.HOUSE_MAP, map);
+                }
+                break;
+
             default:
                 break;
         }

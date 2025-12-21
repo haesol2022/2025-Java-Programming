@@ -126,7 +126,7 @@ public class GameScreen extends BaseScreen implements ComponentObserver {
         hudCamera = new OrthographicCamera();
         hudCamera.setToOrtho(false, VIEWPORT.physicalWidth, VIEWPORT.physicalHeight);
 
-        playerHUD = new PlayerHUD(hudCamera, player, mapManager);
+        playerHUD = new PlayerHUD(hudCamera, player, mapManager, resourceManager);
 
         multiplexer = new InputMultiplexer();
         multiplexer.addProcessor(playerHUD.getStage());

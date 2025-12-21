@@ -19,7 +19,7 @@ public class CreatorIntroScreen extends CutSceneBaseScreen {
         super(game, resourceManager);
 
         creator = getAnimatedImage(EntityFactory.EntityType.THIEF);
-        creator.setName("Creator");
+        creator.setName("제작자");
 
         setupScene01 = new RunnableAction() {
             @Override
@@ -48,15 +48,27 @@ public class CreatorIntroScreen extends CutSceneBaseScreen {
                 Actions.addAction(Actions.moveTo(17, 10, 5, Interpolation.linear), creator),
                 Actions.delay(Float.parseFloat("2.5")),
                 Actions.addAction(Actions.run(() -> creator.setCurrentAnimation(Entity.AnimationType.IMMOBILE))),
-                Actions.run(() -> showMessage(creator, "Hello adventurer! Welcome to my game, or at least my prototype game!")),
+                Actions.run(() -> showMessage(creator,
+                        "안녕, 모험가! 게임에 온 걸 환영해!")),
                 Actions.delay(5),
-                Actions.run(() -> showMessage(creator, "Many thanks for your interest in my project, i hope you will like it.")),
+
+                Actions.run(() -> showMessage(creator,
+                        "여긴 말 한 마디, 글자 하나가 곧 싸움의 힘이 되는 세계야.")),
                 Actions.delay(5),
-                Actions.run(() -> showMessage(creator, "Do not hesitate to contribute or suggest any idea that you might have. Help is always welcome!")),
+
+                Actions.run(() -> showMessage(creator,
+                        "몬스터와 싸우려면, 그들이 내는 맞춤법 문제를 맞혀야만 해.")),
                 Actions.delay(5),
-                Actions.run(() -> showMessage(creator, "Have fun :)")),
+
+                Actions.run(() -> showMessage(creator,
+                        "올바른 표현을 고르면 공격이 나가고, 문제를 많이 맞힐수록 더 큰 데미지를 입힐 수 있어.")),
+                Actions.delay(5),
+
+                Actions.run(() -> showMessage(creator,
+                        "자, 이세계의 맞춤법 용사가 될 준비됐지? 재미있게 놀다 가!")),
                 Actions.delay(3),
                 Actions.after(getSwitchScreenAction())
         );
+
     }
 }

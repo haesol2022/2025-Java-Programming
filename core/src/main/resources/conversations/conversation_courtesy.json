@@ -2,27 +2,27 @@
   "conversations": {
     "1": {
       "id": 1,
-      "dialog": "Hi."
+      "dialog": "안녕."
     },
     "2": {
       "id": 2,
-      "dialog": "What a beautiful day!"
+      "dialog": "정말 멋진 날이네!"
     },
     "3": {
       "id": 3,
-      "dialog": "Greetings stranger."
+      "dialog": "반가워, 낯선 이여."
     },
     "4": {
       "id": 4,
-      "dialog": "Well met traveler!"
+      "dialog": "잘 왔어, 여행자!"
     },
     "5": {
       "id": 5,
-      "dialog": "May the winds guide you on your journey"
+      "dialog": "바람이 네 여정을 인도해 주길 바라."
     },
     "6": {
       "id": 6,
-      "dialog": "See you later traveler!"
+      "dialog": "또 봐, 여행자!"
     }
   },
   "associatedChoices": {
@@ -31,7 +31,7 @@
         "class": "com.gdx.game.dialog.ConversationChoice",
         "sourceId": 1,
         "destinationId": 7,
-        "choicePhrase": "Bye.",
+        "choicePhrase": "그럼 이만.",
         "conversationCommandEvent": "EXIT_CONVERSATION"
       }
     ],
@@ -40,7 +40,7 @@
         "class": "com.gdx.game.dialog.ConversationChoice",
         "sourceId": 1,
         "destinationId": 7,
-        "choicePhrase": "Bye.",
+        "choicePhrase": "그럼 이만.",
         "conversationCommandEvent": "EXIT_CONVERSATION"
       }
     ],
@@ -49,7 +49,7 @@
         "class": "com.gdx.game.dialog.ConversationChoice",
         "sourceId": 1,
         "destinationId": 7,
-        "choicePhrase": "Bye.",
+        "choicePhrase": "그럼 이만.",
         "conversationCommandEvent": "EXIT_CONVERSATION"
       }
     ],
@@ -58,7 +58,7 @@
         "class": "com.gdx.game.dialog.ConversationChoice",
         "sourceId": 1,
         "destinationId": 7,
-        "choicePhrase": "Bye.",
+        "choicePhrase": "그럼 이만.",
         "conversationCommandEvent": "EXIT_CONVERSATION"
       }
     ],
@@ -67,7 +67,7 @@
         "class": "com.gdx.game.dialog.ConversationChoice",
         "sourceId": 1,
         "destinationId": 7,
-        "choicePhrase": "Bye.",
+        "choicePhrase": "그럼 이만.",
         "conversationCommandEvent": "EXIT_CONVERSATION"
       }
     ],
@@ -76,7 +76,7 @@
         "class": "com.gdx.game.dialog.ConversationChoice",
         "sourceId": 1,
         "destinationId": 7,
-        "choicePhrase": "Bye.",
+        "choicePhrase": "그럼 이만.",
         "conversationCommandEvent": "EXIT_CONVERSATION"
       }
     ]

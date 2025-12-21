@@ -1,5 +1,5 @@
 {
-  "questTitle": "Beast Feast Leftovers",
+  "questTitle": "야수 잔치의 남은 음식",
   "questID": 1,
   "goldReward": 100,
   "xpReward": 100,
@@ -21,7 +21,7 @@
         }
       },
       "id": 4,
-      "taskPhrase": "Find the area where the Tuskan beast feasts, East of Town",
+      "taskPhrase": "마을 동쪽, 투스칸 야수가 식사하는 장소를 찾아라",
       "questType": "DISCOVER"
     },
     "3": {
@@ -44,7 +44,7 @@
         }
       },
       "id": 3,
-      "taskPhrase": "Collect 5 furs",
+      "taskPhrase": "가죽 5개 모으기",
       "questType": "FETCH"
     },
     "2": {
@@ -67,7 +67,7 @@
         }
       },
       "id": 2,
-      "taskPhrase": "Collect 5 horns",
+      "taskPhrase": "뿔 5개 모으기",
       "questType": "FETCH"
     },
     "1": {
@@ -86,7 +86,7 @@
         }
       },
       "id": 1,
-      "taskPhrase": "Come back to me with the items",
+      "taskPhrase": "아이템을 가져와서 나에게 돌아오기",
       "questType": "RETURN"
     }
   },

@@ -51,7 +51,8 @@ public class MapFactoryTest {
     private static Stream<Arguments> getMap() {
         return Stream.of(
                 Arguments.of(MapFactory.MapType.TOPPLE, Topple.class),
-                Arguments.of(MapFactory.MapType.TOPPLE_ROAD_1, ToppleRoad1.class)
+                Arguments.of(MapFactory.MapType.TOPPLE_ROAD_1, ToppleRoad1.class),
+                Arguments.of(MapFactory.MapType.HOUSE_MAP, HouseMap.class)
         );
     }
 

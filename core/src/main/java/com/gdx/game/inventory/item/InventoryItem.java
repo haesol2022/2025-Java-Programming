@@ -95,6 +95,7 @@ public class InventoryItem extends Image {
     private int itemUseType;
     private int itemUseTypeValue;
     private ItemTypeID itemTypeID;
+    private String displayName;
     private ItemRarity itemRarity;
     private ItemSetID itemSetID;
     private String itemShortDescription;
@@ -124,7 +125,61 @@ public class InventoryItem extends Image {
         this.itemSetID = inventoryItem.getItemSetID();
         this.itemShortDescription = inventoryItem.getItemShortDescription();
         this.itemValue = inventoryItem.getItemValue();
+        this.displayName = inventoryItem.getDisplayName();
     }
+
+    public String getDisplayName() {
+        return displayName;
+    }
+
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
+    }
+
+    // InventoryItem 클래스 안에 추가
+
+    // 문자열로부터 ItemRarity 세팅
+    public void setItemRarityFromString(String rarityStr) {
+        if (rarityStr == null) {
+            this.itemRarity = ItemRarity.COMMON;
+            return;
+        }
+
+        try {
+            this.itemRarity = ItemRarity.valueOf(rarityStr.toUpperCase());
+        } catch (IllegalArgumentException e) {
+            this.itemRarity = ItemRarity.COMMON;
+        }
+    }
+
+    // 문자열로부터 ItemSetID 세팅
+    public void setItemSetIDFromString(String setIDStr) {
+        if (setIDStr == null) {
+            this.itemSetID = null;
+            return;
+        }
+
+        try {
+            this.itemSetID = ItemSetID.valueOf(setIDStr.toUpperCase());
+        } catch (IllegalArgumentException e) {
+            this.itemSetID = null;
+        }
+    }
+
+    // 문자열로부터 ItemTypeID 세팅
+    public void setItemTypeIDFromString(String typeIDStr) {
+        if (typeIDStr == null) {
+            this.itemTypeID = ItemTypeID.NONE;
+            return;
+        }
+
+        try {
+            this.itemTypeID = ItemTypeID.valueOf(typeIDStr.toUpperCase());
+        } catch (IllegalArgumentException e) {
+            this.itemTypeID = ItemTypeID.NONE;
+        }
+    }
+
 
     public int getItemUseTypeValue() {
         return itemUseTypeValue;

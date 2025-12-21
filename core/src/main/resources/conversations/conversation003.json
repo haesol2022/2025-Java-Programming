@@ -2,15 +2,15 @@
   "conversations": {
     "1": {
       "id": 1,
-      "dialog": "Hello Traveler. Would you like to see my wares?"
+      "dialog": "안녕, 여행자. 내 물건들을 구경해 보겠나?"
     },
     "2": {
       "id": 2,
-      "dialog": "Ok"
+      "dialog": "알겠네."
     },
     "3": {
       "id": 3,
-      "dialog": "Ok"
+      "dialog": "알겠네."
     }
   },
   "associatedChoices": {
@@ -19,14 +19,14 @@
         "class": "com.gdx.game.dialog.ConversationChoice",
         "sourceId": 1,
         "destinationId": 2,
-        "choicePhrase": "Yes",
+        "choicePhrase": "응, 볼래",
         "conversationCommandEvent": "LOAD_STORE_INVENTORY"
       },
       {
         "class": "com.gdx.game.dialog.ConversationChoice",
         "sourceId": 1,
         "destinationId": 3,
-        "choicePhrase": "No",
+        "choicePhrase": "괜찮아, 다음에 올게.",
         "conversationCommandEvent": "EXIT_CONVERSATION"
       }
     ]

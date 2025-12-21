@@ -13,7 +13,9 @@ import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.gdx.game.dialog.ConversationUI;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -42,6 +44,7 @@ public class ResourceManager {
     public static TextureAtlas STATUS_UI_TEXTURE_ATLAS = new TextureAtlas(STATUSUI_TEXTURE_ATLAS_PATH);
     public static Skin STATUS_UI_SKIN = new Skin(Gdx.files.internal(STATUS_UI_SKIN_PATH), STATUS_UI_TEXTURE_ATLAS);
 
+
     // IMAGES
     public Texture backgroundSheet;
     public Texture battleBackgroundMeadow;
@@ -52,6 +55,7 @@ public class ResourceManager {
 
     // FONT
     public BitmapFont pixel10;
+    public static BitmapFont koreanFont; // 한글용 추가
 
     // SETTINGS
     public static Skin skin;
@@ -62,6 +66,22 @@ public class ResourceManager {
     public Texture rabiteWalkDown;
 
     private static AssetManager assetManager = new AssetManager();
+
+    private ConversationUI conversationUI;
+
+    public ConversationUI getConversationUI() {
+        return conversationUI;
+    }
+
+    public void setConversationUI(ConversationUI conversationUI) {
+        this.conversationUI = conversationUI;
+    }
+
+    public void initConversationUI() {
+        if (conversationUI == null) {
+            conversationUI = new ConversationUI(this);
+        }
+    }
 
     public ResourceManager() {
         // ATLAS
@@ -88,9 +108,16 @@ public class ResourceManager {
 
         // FONT
         pixel10 = new BitmapFont(Gdx.files.internal("fonts/pixel.fnt"), atlas.findRegion("pixel"), false);
+        koreanFont = new BitmapFont(Gdx.files.internal("fonts/korean.fnt"), false);
+        koreanFont.getData().setScale(0.7f);
 
         // SETTINGS
         skin = new Skin(Gdx.files.internal("asset/data/uiskin.json"));
+        skin.add("korean-font", koreanFont);
+
+        Label.LabelStyle koreanLabelStyle = new Label.LabelStyle();
+        koreanLabelStyle.font = koreanFont;
+        skin.add("korean-label", koreanLabelStyle);
 
         // ENTITIES
         heroWalkUp = assetManager.get("entities/hero/hero_1_walking_up.png");
@@ -234,5 +261,6 @@ public class ResourceManager {
         battleBackgroundMeadow.dispose();
 
         pixel10.dispose();
+        if (koreanFont != null) koreanFont.dispose();
     }
 }

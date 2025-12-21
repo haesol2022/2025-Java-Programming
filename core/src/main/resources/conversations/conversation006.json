@@ -2,15 +2,15 @@
   "conversations": {
     "1": {
       "id": 1,
-      "dialog": "Can you please help me? I seem to have lost my baby!"
+      "dialog": "제발... 부탁이에요. 저 좀 도와주실 수 있나요? 제 아기가 사라졌어요!"
     },
     "2": {
       "id": 2,
-      "dialog": "Ok"
+      "dialog": "알겠어요. 고마워요...!"
     },
     "3": {
       "id": 3,
-      "dialog": "Ok"
+      "dialog": "미안해요."
     }
   },
   "associatedChoices": {
@@ -19,14 +19,14 @@
         "class": "com.gdx.game.dialog.ConversationChoice",
         "sourceId": 1,
         "destinationId": 2,
-        "choicePhrase": "Yes, of course I will help you!",
+        "choicePhrase": "네, 물론 도와드릴게요!",
         "conversationCommandEvent": "ACCEPT_QUEST"
       },
       {
         "class": "com.gdx.game.dialog.ConversationChoice",
         "sourceId": 1,
         "destinationId": 3,
-        "choicePhrase": "No, sorry, I can't help you.",
+        "choicePhrase": "미안하지만, 지금은 바빠서 도와줄 수 없어요.",
         "conversationCommandEvent": "EXIT_CONVERSATION"
       }
     ]

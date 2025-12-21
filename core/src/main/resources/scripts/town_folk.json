@@ -1,6 +1,7 @@
 [
 	{
 		"entityID": "TOWN_FOLK1",
+		"displayName": "마을 주민 1",
 		"entityStatus": "VILLAGER",
 		"state": "IMMOBILE",
 		"direction": "DOWN",

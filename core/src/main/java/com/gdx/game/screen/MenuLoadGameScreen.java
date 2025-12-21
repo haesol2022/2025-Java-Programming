@@ -45,12 +45,13 @@ public class MenuLoadGameScreen extends BaseScreen {
 
         bottomTable = createTable();
         bottomTable.setWidth(Gdx.graphics.getWidth());
-        bottomTable.setHeight(Gdx.graphics.getHeight()/2f);
+        bottomTable.setHeight(Gdx.graphics.getHeight() / 2f);
         bottomTable.center();
 
         createProfileList();
         handleLoadButton();
         handleLoadBackButton();
+        handleDeleteButton();
     }
 
     private void createProfileList() {
@@ -69,14 +70,14 @@ public class MenuLoadGameScreen extends BaseScreen {
     }
 
     private void handleLoadButton() {
-        createButton("Play",0, loadTable.getHeight()/9, loadTable);
+        createButton("Play", 0, loadTable.getHeight() / 9, loadTable);
 
         Actor loadButton = loadTable.getCells().get(0).getActor();
         topTable.padBottom(loadButton.getHeight());
         bottomTable.add(loadButton).padRight(50);
         loadButton.addListener(new ClickListener() {
             @Override
-            public void clicked (InputEvent event, float x, float y) {
+            public void clicked(InputEvent event, float x, float y) {
                 previousScreen.dispose();
 
                 if (listItems.getSelected() == null) {
@@ -92,24 +93,66 @@ public class MenuLoadGameScreen extends BaseScreen {
 
                         ArrayList<TransitionEffect> effects = new ArrayList<>();
                         effects.add(new FadeOutTransitionEffect(1f));
-                        //effects.add(new FadeInTransitionEffect(1f)); TODO: Issue with fadein effect
-                        setScreenWithTransition((BaseScreen) gdxGame.getScreen(), gdxGame.getGameScreen(), effects);
+                        setScreenWithTransition(
+                                (BaseScreen) gdxGame.getScreen(),
+                                gdxGame.getGameScreen(),
+                                effects
+                        );
                     }
                 }
             }
         });
-
     }
 
     private void handleLoadBackButton() {
-        createButton("Back",0, loadTable.getHeight()/5, loadTable);
+        createButton("Back", 0, loadTable.getHeight() / 5, loadTable);
 
         Actor backButton = loadTable.getCells().get(1).getActor();
         bottomTable.add(backButton);
         backButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent even, float x, float y) {
-                setScreenWithTransition((BaseScreen) gdxGame.getScreen(), previousScreen, new ArrayList<>());
+                setScreenWithTransition(
+                        (BaseScreen) gdxGame.getScreen(),
+                        previousScreen,
+                        new ArrayList<>()
+                );
+            }
+        });
+    }
+
+    private void handleDeleteButton() {
+        createButton("Delete", 0, loadTable.getHeight() / 9, loadTable);
+
+        Actor deleteButton = loadTable.getCells().get(2).getActor();
+        bottomTable.add(deleteButton).padLeft(50);
+        deleteButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                if (listItems.getSelected() == null) return;
+
+                String fileName = listItems.getSelected().toString();
+                FileHandle file = ProfileManager.getInstance().getProfileFile(fileName);
+                if (file != null && file.exists()) {
+                    file.delete();
+                }
+
+                // 프로필 목록 다시 저장 + UI 완전 재구성
+                ProfileManager.getInstance().storeAllProfiles();
+
+                // 기존 리스트/스크롤 제거
+                topTable.clearChildren();
+
+                // 새 리스트/스크롤 다시 만들기
+                listItems = new List(ResourceManager.skin);
+                Array<String> list = ProfileManager.getInstance().getProfileList();
+                listItems.setItems(list);
+                ScrollPane scrollPane = new ScrollPane(listItems);
+                scrollPane.setOverscroll(false, false);
+                scrollPane.setFadeScrollBars(false);
+                scrollPane.setScrollingDisabled(true, false);
+                scrollPane.setScrollbarsOnTop(true);
+                topTable.add(scrollPane).center();
             }
         });
     }
@@ -130,10 +173,11 @@ public class MenuLoadGameScreen extends BaseScreen {
             previousScreen.render(stateTime);
         }
 
-        show();
+        // show() 호출 제거
         loadStage.act(delta);
         loadStage.draw();
     }
+
 
     @Override
     public void dispose() {

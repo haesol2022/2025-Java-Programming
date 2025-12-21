@@ -2,15 +2,15 @@
   "conversations": {
     "1": {
       "id": 1,
-      "dialog": "Can you please help me? I need some items outside town, and I am in no shape to fight those evil creatures."
+      "dialog": "저기 혹시, 저를 도와주실 수 있을까요? 마을 밖에서 몇 가지 물건을 구해야 하는데, 저는 저 사악한 괴물들과 도무지 싸울 힘이 없어요..."
     },
     "2": {
       "id": 2,
-      "dialog": "Ok"
+      "dialog": "알겠어요."
     },
     "3": {
       "id": 3,
-      "dialog": "Ok"
+      "dialog": "미안해요."
     }
   },
   "associatedChoices": {
@@ -19,14 +19,14 @@
         "class": "com.gdx.game.dialog.ConversationChoice",
         "sourceId": 1,
         "destinationId": 2,
-        "choicePhrase": "Yes, of course I will help you!",
+        "choicePhrase": "네, 물론 도와드릴게요!",
         "conversationCommandEvent": "ACCEPT_QUEST"
       },
       {
         "class": "com.gdx.game.dialog.ConversationChoice",
         "sourceId": 1,
         "destinationId": 3,
-        "choicePhrase": "No, sorry, I can't help you.",
+        "choicePhrase": "미안하지만, 도와줄 수 없어요.",
         "conversationCommandEvent": "EXIT_CONVERSATION"
       }
     ]

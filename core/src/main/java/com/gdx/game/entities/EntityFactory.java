@@ -18,6 +18,7 @@ public class EntityFactory {
     private static Json json = new Json();
     private static EntityFactory instance = null;
     private Hashtable<String, EntityConfig> entities;
+    private Hashtable<EntityName, String> displayNames = new Hashtable<>(); // 추가
 
     public enum EntityType {
         WARRIOR,
@@ -79,6 +80,26 @@ public class EntityFactory {
         entities.put(EntityName.TOWN_BLACKSMITH.toString(), Entity.loadEntityConfigByPath(TOWN_BLACKSMITH_CONFIG));
         entities.put(EntityName.TOWN_MAGE.toString(), Entity.loadEntityConfigByPath(TOWN_MAGE_CONFIG));
         entities.put(EntityName.TOWN_INNKEEPER.toString(), Entity.loadEntityConfigByPath(TOWN_INNKEEPER_CONFIG));
+
+        initDisplayNames();
+    }
+
+    private void initDisplayNames() {
+        displayNames.put(EntityName.TOWN_INNKEEPER, "여관 주인");
+        displayNames.put(EntityName.TOWN_BLACKSMITH, "대장장이");
+        displayNames.put(EntityName.TOWN_MAGE, "마법사");
+        displayNames.put(EntityName.TOWN_GUARD_WALKING, "마을 경비병");
+
+        displayNames.put(EntityName.TOWN_FOLK1, "마을 주민 1");
+        displayNames.put(EntityName.TOWN_FOLK2, "마을 주민 2");
+        displayNames.put(EntityName.TOWN_FOLK3, "마을 주민 3");
+        displayNames.put(EntityName.TOWN_FOLK4, "마을 주민 4");
+        // 필요하면 계속 추가
+    }
+
+    public String getDisplayName(EntityName name) {
+        String n = displayNames.get(name);
+        return (n != null) ? n : name.toString();
     }
 
     public static EntityFactory getInstance() {

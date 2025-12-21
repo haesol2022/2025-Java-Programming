@@ -20,17 +20,19 @@ import static org.mockito.Mockito.mock;
 
 @ExtendWith(GdxRunner.class)
 public class ConversationUITest {
+    private ResourceManager resourceManager;
 
     @BeforeEach
     void init() {
         Gdx.gl = mock(GL20.class);
         Gdx.gl20 = mock(GL20.class);
         new ResourceManager();
+        resourceManager = new ResourceManager();
     }
 
     @Test
     public void testConversationUI_ShouldSucceed() {
-        ConversationUI conversationUI = new ConversationUI();
+        ConversationUI conversationUI = new ConversationUI(resourceManager);
 
         assertThat(conversationUI).isNotNull();
         assertThat(conversationUI.getCloseButton()).isNotNull();
@@ -41,7 +43,7 @@ public class ConversationUITest {
         Json json = new Json();
         String value = "{animationConfig:[{texturePaths:[sprites/characters/Player0.png,sprites/characters/Player1.png],gridPoints:[{x:3},{x:3}]},{animationType:IMMOBILE,texturePaths:[sprites/characters/Player0.png,sprites/characters/Player1.png],gridPoints:[{x:3},{x:3}]}],state:IMMOBILE,entityID:TOWN_FOLK1,conversationConfigPath:conversations/conversation004.json,questConfigPath:quests/quest002.json,currentQuestID:\"\",itemTypeID:NONE}";
         EntityConfig config = json.fromJson(EntityConfig.class, value);
-        ConversationUI conversationUI = new ConversationUI();
+        ConversationUI conversationUI = new ConversationUI(resourceManager);
 
         conversationUI.loadConversation(config);
 
@@ -54,7 +56,7 @@ public class ConversationUITest {
         Json json = new Json();
         String value = "{animationConfig:[{texturePaths:[sprites/characters/Player0.png,sprites/characters/Player1.png],gridPoints:[{x:3},{x:3}]},{animationType:IMMOBILE,texturePaths:[sprites/characters/Player0.png,sprites/characters/Player1.png],gridPoints:[{x:3},{x:3}]}],state:IMMOBILE,entityID:TOWN_INNKEEPER,conversationConfigPath:\"\",questConfigPath:\"\",currentQuestID:\"\",itemTypeID:NONE}";
         EntityConfig config = json.fromJson(EntityConfig.class, value);
-        ConversationUI conversationUI = new ConversationUI();
+        ConversationUI conversationUI = new ConversationUI(resourceManager);
         ConversationGraph graph = json.fromJson(ConversationGraph.class, Gdx.files.internal("conversations/conversation_courtesy.json"));
 
         conversationUI.loadConversation(config);

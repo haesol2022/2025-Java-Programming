@@ -36,8 +36,12 @@ public abstract class CutSceneBaseScreen extends GameScreen {
     private boolean isCameraFixed = true;
     private Action switchScreenAction;
 
+    // ResourceManager를 필드로 저장
+    protected final ResourceManager resourceManager;
+
     public CutSceneBaseScreen(GdxGame game, ResourceManager resourceManager) {
         super(game, resourceManager);
+        this.resourceManager = resourceManager;
 
         viewport = new ScreenViewport(camera);
         stage = new Stage(viewport);
@@ -45,25 +49,39 @@ public abstract class CutSceneBaseScreen extends GameScreen {
         UIViewport = new ScreenViewport(hudCamera);
         UIStage = new Stage(UIViewport);
 
-        label = new Label("", ResourceManager.skin);
+        // 한글 폰트로 LabelStyle 만들기
+        Label.LabelStyle messageStyle = new Label.LabelStyle();
+        messageStyle.font = this.resourceManager.koreanFont;
+
+        label = new Label("", messageStyle);
         label.setWrap(true);
 
         messageBoxUI = new Dialog("", ResourceManager.skin);
         messageBoxUI.setVisible(false);
-        messageBoxUI.getContentTable().add(label).width(stage.getWidth()/2).pad(10, 10, 10, 0);
+        messageBoxUI.getContentTable()
+                .add(label)
+                .width(stage.getWidth() / 1.5f)  // 너비 증가 (2f → 1.5f로)
+                .pad(15, 15, 15, 5);              // 패딩도 살짝 키움
         messageBoxUI.pack();
-        messageBoxUI.setPosition(stage.getWidth() / 2 - messageBoxUI.getWidth() / 2, stage.getHeight() - messageBoxUI.getHeight());
+        messageBoxUI.setPosition(
+                stage.getWidth() / 2f - messageBoxUI.getWidth() / 2f,  // 오른쪽으로 50px
+                stage.getHeight() - messageBoxUI.getHeight() - 50
+        );
 
         followingActor = new Actor();
         followingActor.setPosition(0, 0);
 
-        //Actions
-        switchScreenAction = new RunnableAction(){
+        // Actions
+        switchScreenAction = new RunnableAction() {
             @Override
             public void run() {
                 ArrayList<TransitionEffect> effects = new ArrayList<>();
                 effects.add(new FadeOutTransitionEffect(1f));
-                setScreenWithTransition((BaseScreen) gdxGame.getScreen(), gdxGame.getGameScreen(), effects);
+                setScreenWithTransition(
+                        (BaseScreen) gdxGame.getScreen(),
+                        gdxGame.getGameScreen(),
+                        effects
+                );
             }
         };
 
@@ -72,33 +90,43 @@ public abstract class CutSceneBaseScreen extends GameScreen {
 
     abstract Action getCutsceneAction();
 
-    AnimatedImage getAnimatedImage(EntityFactory.EntityType entityType){
+    AnimatedImage getAnimatedImage(EntityFactory.EntityType entityType) {
         Entity entity = EntityFactory.getInstance().getEntity(entityType);
         return setEntityAnimation(entity);
     }
 
-    private AnimatedImage setEntityAnimation(Entity entity){
+    private AnimatedImage setEntityAnimation(Entity entity) {
         final AnimatedImage animEntity = new AnimatedImage();
         animEntity.setEntity(entity);
         animEntity.setWidth(17);
         animEntity.setHeight(17);
-        animEntity.setSize(animEntity.getWidth() * Map.UNIT_SCALE, animEntity.getHeight() * Map.UNIT_SCALE);
+        animEntity.setSize(
+                animEntity.getWidth() * Map.UNIT_SCALE,
+                animEntity.getHeight() * Map.UNIT_SCALE
+        );
         return animEntity;
     }
 
-    void setCameraPosition(float x, float y){
+    void setCameraPosition(float x, float y) {
         camera.position.set(x, y, 0f);
         isCameraFixed = true;
     }
 
-    void showMessage(AnimatedImage animatedImage, String message){
+    void showMessage(AnimatedImage animatedImage, String message) {
         label.setText(message);
         messageBoxUI.getTitleLabel().setText(animatedImage.getName());
         messageBoxUI.pack();
+
+        // 항상 같은 기준으로 위치 다시 세팅
+        messageBoxUI.setPosition(
+                stage.getWidth() / 2f - messageBoxUI.getWidth() / 2f,
+                stage.getHeight() - messageBoxUI.getHeight() - 50
+        );
+
         messageBoxUI.setVisible(true);
     }
 
-    void hideMessage(){
+    void hideMessage() {
         messageBoxUI.setVisible(false);
     }
 
@@ -110,7 +138,10 @@ public abstract class CutSceneBaseScreen extends GameScreen {
         mapRenderer.setView(camera);
 
         mapRenderer.getBatch().enableBlending();
-        mapRenderer.getBatch().setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
+        mapRenderer.getBatch().setBlendFunction(
+                GL20.GL_SRC_ALPHA,
+                GL20.GL_ONE_MINUS_SRC_ALPHA
+        );
 
         if (mapManager.hasMapChanged()) {
             mapRenderer.setMap(mapManager.getCurrentTiledMap());
@@ -120,7 +151,11 @@ public abstract class CutSceneBaseScreen extends GameScreen {
         mapRenderer.render();
 
         if (!isCameraFixed) {
-            camera.position.set(followingActor.getX(), followingActor.getY(), 0f);
+            camera.position.set(
+                    followingActor.getX(),
+                    followingActor.getY(),
+                    0f
+            );
         }
         camera.update();
 
@@ -136,7 +171,10 @@ public abstract class CutSceneBaseScreen extends GameScreen {
         stage.addAction(getCutsceneAction());
         ProfileManager.getInstance().removeAllObservers();
         if (mapRenderer == null) {
-            mapRenderer = new OrthogonalTiledMapRenderer(mapManager.getCurrentTiledMap(), Map.UNIT_SCALE);
+            mapRenderer = new OrthogonalTiledMapRenderer(
+                    mapManager.getCurrentTiledMap(),
+                    Map.UNIT_SCALE
+            );
         }
     }
 

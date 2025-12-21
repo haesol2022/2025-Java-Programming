@@ -1,5 +1,6 @@
 {
 	"entityID": "CLERIC",
+	"displayName": "성직자",
 	"entityStatus": "PLAYER",
 	"state": "IDLE",
 	"direction": "DOWN",

@@ -21,6 +21,8 @@ import com.gdx.game.inventory.slot.InventorySlotTarget;
 import com.gdx.game.inventory.slot.InventorySlotTooltip;
 import com.gdx.game.inventory.slot.InventorySlotTooltipListener;
 import com.gdx.game.inventory.InventoryUI;
+import com.gdx.game.manager.ResourceManager;
+
 
 import static com.gdx.game.manager.ResourceManager.STATUS_UI_SKIN;
 
@@ -62,6 +64,7 @@ public class StoreInventoryUI extends Window implements InventorySlotObserver, S
     private static String GP = " GP";
     private static String PLAYER_TOTAL = "Player Total";
 
+
     public StoreInventoryUI() {
         super("Store Inventory", STATUS_UI_SKIN, "solidbackground");
 
@@ -78,7 +81,6 @@ public class StoreInventoryUI extends Window implements InventorySlotObserver, S
 
         playerInventorySlotTable = new Table();
         playerInventorySlotTable.setName(InventoryUI.PLAYER_INVENTORY);
-        inventorySlotTooltip = new InventorySlotTooltip(STATUS_UI_SKIN);
 
         sellButton = new TextButton(SELL, STATUS_UI_SKIN, "inventory");
         disableButton(sellButton, true);
@@ -105,6 +107,9 @@ public class StoreInventoryUI extends Window implements InventorySlotObserver, S
         totalLabels.add(sellTotalLabel).padLeft(40);
         totalLabels.add();
         totalLabels.add(buyTotalLabel).padRight(40);
+
+        inventorySlotTooltip = new InventorySlotTooltip(ResourceManager.skin);
+
 
         //layout
         for(int i = 1; i <= numStoreInventorySlots; i++) {

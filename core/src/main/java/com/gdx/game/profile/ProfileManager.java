@@ -128,6 +128,7 @@ public class ProfileManager extends ProfileSubject {
         boolean doesProfileFileExist = Gdx.files.local(fullProfileFileName).exists();
 
         if (!doesProfileFileExist) {
+            profileProperties = new ObjectMap<>();
             return;
         }
 
@@ -137,6 +138,11 @@ public class ProfileManager extends ProfileSubject {
         String decodedFile = Base64Coder.decodeString(s);
 
         profileProperties = json.fromJson(ObjectMap.class, decodedFile);
+
+        if (profileProperties == null) {
+            profileProperties = new ObjectMap<>();
+        }
+
         notify(this, ProfileObserver.ProfileEvent.PROFILE_LOADED);
         isNewProfile = false;
     }

@@ -1,5 +1,6 @@
 {
   "entityID": "THIEF",
+  "displayName": "도적",
   "entityStatus": "PLAYER",
   "state": "IDLE",
   "direction": "DOWN",

@@ -17,10 +17,14 @@ public interface BattleObserver {
         PLAYER_PHASE_START,
         PLAYER_USED_MAGIC,
         RESUME_OVER,
+        PLAYER_RUN,
+        PLAYER_MISSED,
         NONE
     }
 
     void onNotify(final Entity enemyEntity, BattleEvent event);
 
     void onNotify(final String drop, InventoryEvent event);
+
+
 }

@@ -21,12 +21,15 @@ import com.gdx.game.entities.player.CharacterRecord;
 import com.gdx.game.manager.ResourceManager;
 import com.gdx.game.profile.ProfileManager;
 import com.gdx.game.screen.cutscene.CreatorIntroScreen;
+import com.gdx.game.entities.player.CharacterDisplayNames;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.stream.Collectors;
+
 
 public class CharacterSelectionScreen extends BaseScreen {
 
@@ -59,7 +62,10 @@ public class CharacterSelectionScreen extends BaseScreen {
 
     private void createCharacterMap() {
         playerSprites = CharacterRecord.charactersList.stream()
-                .collect(Collectors.toMap(EntityFactory.EntityType::name, EntityFactory.getInstance()::getEntity));
+                .collect(Collectors.toMap(
+                        EntityFactory.EntityType::name,
+                        EntityFactory.getInstance()::getEntity
+                ));
     }
 
     private void handleCharacterImage() {
@@ -71,8 +77,10 @@ public class CharacterSelectionScreen extends BaseScreen {
         playerImage.setTouchable(Touchable.disabled);
         playerImage.setCurrentAnimation(Entity.AnimationType.IDLE);
         playerImage.setSize(playerImage.getWidth() * 3, playerImage.getHeight() * 3);
-        playerImage.setPosition((characterSelectionStage.getWidth() - playerImage.getWidth()) / 2,
-                (characterSelectionStage.getHeight() - playerImage.getHeight()) / 2);
+        playerImage.setPosition(
+                (characterSelectionStage.getWidth() - playerImage.getWidth()) / 2,
+                (characterSelectionStage.getHeight() - playerImage.getHeight()) / 2
+        );
 
         if (characterSelectionTable.getChildren().size == 7) {
             characterSelectionTable.removeActorAt(3, false);
@@ -81,16 +89,30 @@ public class CharacterSelectionScreen extends BaseScreen {
     }
 
     private void handleStartButton() {
-        startBtn = new TextButton("START", ResourceManager.skin);
-        startBtn.setPosition((characterSelectionStage.getWidth() - startBtn.getWidth()) / 2, characterSelectionStage.getHeight() / 6);
+        // 한글 폰트 적용된 버튼 스타일
+        TextButton.TextButtonStyle startStyle =
+                new TextButton.TextButtonStyle(ResourceManager.skin.get(TextButton.TextButtonStyle.class));
+        startStyle.font = resourceManager.koreanFont;
+
+        startBtn = new TextButton("시작", startStyle);
+        startBtn.setPosition(
+                (characterSelectionStage.getWidth() - startBtn.getWidth()) / 2,
+                characterSelectionStage.getHeight() / 6
+        );
         startBtn.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                int APVal = Integer.parseInt(player.getEntityConfig().getEntityProperties().get(EntityConfig.EntityProperties.ENTITY_PHYSICAL_ATTACK_POINTS.name()));
-                int DPVal = Integer.parseInt(player.getEntityConfig().getEntityProperties().get(EntityConfig.EntityProperties.ENTITY_PHYSICAL_DEFENSE_POINTS.name()));
-                int SPDPVal = Integer.parseInt(player.getEntityConfig().getEntityProperties().get(EntityConfig.EntityProperties.ENTITY_SPEED_POINTS.name()));
-                ProfileManager.getInstance().setProperty("playerCharacter", EntityFactory.EntityType.valueOf(player.getEntityConfig().getEntityID()));
-                ProfileManager.getInstance().setProperty("characterClass", player.getEntityConfig().getEntityID());
+                int APVal = Integer.parseInt(player.getEntityConfig().getEntityProperties()
+                        .get(EntityConfig.EntityProperties.ENTITY_PHYSICAL_ATTACK_POINTS.name()));
+                int DPVal = Integer.parseInt(player.getEntityConfig().getEntityProperties()
+                        .get(EntityConfig.EntityProperties.ENTITY_PHYSICAL_DEFENSE_POINTS.name()));
+                int SPDPVal = Integer.parseInt(player.getEntityConfig().getEntityProperties()
+                        .get(EntityConfig.EntityProperties.ENTITY_SPEED_POINTS.name()));
+
+                ProfileManager.getInstance().setProperty("playerCharacter",
+                        EntityFactory.EntityType.valueOf(player.getEntityConfig().getEntityID()));
+                ProfileManager.getInstance().setProperty("characterClass",
+                        player.getEntityConfig().getEntityID());
                 ProfileManager.getInstance().setProperty("bonusClass", null);
                 ProfileManager.getInstance().setProperty("currentPlayerAP", APVal);
                 ProfileManager.getInstance().setProperty("currentPlayerDP", DPVal);
@@ -102,8 +124,13 @@ public class CharacterSelectionScreen extends BaseScreen {
                 ProfileManager.getInstance().setProperty("currentPlayerCharacterSPDP", SPDPVal);
 
                 gdxGame.setGameScreen(new GameScreen(gdxGame, resourceManager));
-                LOGGER.info("Character {} selected", playerImage.getEntity().getEntityConfig().getEntityID());
-                setScreenWithTransition((BaseScreen) gdxGame.getScreen(), new CreatorIntroScreen(gdxGame, resourceManager), new ArrayList<>());
+                LOGGER.info("Character {} selected",
+                        playerImage.getEntity().getEntityConfig().getEntityID());
+                setScreenWithTransition(
+                        (BaseScreen) gdxGame.getScreen(),
+                        new CreatorIntroScreen(gdxGame, resourceManager),
+                        new ArrayList<>()
+                );
             }
         });
 
@@ -113,7 +140,10 @@ public class CharacterSelectionScreen extends BaseScreen {
     private void handleNextButton() {
         nextBtn = new TextButton(">>>", ResourceManager.skin);
         nextBtn.setColor(Color.BLACK);
-        nextBtn.setPosition(characterSelectionStage.getWidth() * 5 / 6 - nextBtn.getWidth() / 2, characterSelectionStage.getHeight() / 2);
+        nextBtn.setPosition(
+                characterSelectionStage.getWidth() * 5 / 6 - nextBtn.getWidth() / 2,
+                characterSelectionStage.getHeight() / 2
+        );
         nextBtn.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
@@ -130,7 +160,10 @@ public class CharacterSelectionScreen extends BaseScreen {
     private void handlePreviousButton() {
         prevBtn = new TextButton("<<<", ResourceManager.skin);
         prevBtn.setColor(Color.BLACK);
-        prevBtn.setPosition(characterSelectionStage.getWidth() / 6 - prevBtn.getWidth() / 2, characterSelectionStage.getHeight() / 2);
+        prevBtn.setPosition(
+                characterSelectionStage.getWidth() / 6 - prevBtn.getWidth() / 2,
+                characterSelectionStage.getHeight() / 2
+        );
         prevBtn.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
@@ -145,21 +178,40 @@ public class CharacterSelectionScreen extends BaseScreen {
     }
 
     private void handleStatDisplay() {
-        characterClass = prepareStatLabel(CharacterRecord.CHARACTERS[currentCharacter].getName(),
-                3 * characterSelectionStage.getWidth() / 4, 5 * characterSelectionStage.getHeight() / 6,
-                ResourceManager.skin);
+        Label.LabelStyle statStyle =
+                new Label.LabelStyle(ResourceManager.skin.get(Label.LabelStyle.class));
+        statStyle.font = resourceManager.koreanFont;
 
-        atkStat = prepareStatLabel("ATK: " + CharacterRecord.CHARACTERS[currentCharacter].getBaseAttack(),
-                characterClass.getX(), 3 * characterSelectionStage.getHeight() / 4,
-                ResourceManager.skin);
+        String rawName = CharacterRecord.CHARACTERS[currentCharacter].getName();
+        String displayName = CharacterDisplayNames.get(rawName);
 
-        defStat = prepareStatLabel("DEF: " + CharacterRecord.CHARACTERS[currentCharacter].getBaseDefense(),
-                atkStat.getX(), atkStat.getY() - 30,
-                ResourceManager.skin);
+        characterClass = prepareStatLabel(
+                displayName, // 한글 이름
+                3 * characterSelectionStage.getWidth() / 4f,
+                5 * characterSelectionStage.getHeight() / 6f,
+                statStyle
+        );
 
-        spdStat = prepareStatLabel("SPD: " + CharacterRecord.CHARACTERS[currentCharacter].getBaseSpeed(),
-                defStat.getX(), defStat.getY() - 30,
-                ResourceManager.skin);
+        atkStat = prepareStatLabel(
+                "공격력: " + CharacterRecord.CHARACTERS[currentCharacter].getBaseAttack(),
+                characterClass.getX(),
+                3 * characterSelectionStage.getHeight() / 4f,
+                statStyle
+        );
+
+        defStat = prepareStatLabel(
+                "방어력: " + CharacterRecord.CHARACTERS[currentCharacter].getBaseDefense(),
+                atkStat.getX(),
+                atkStat.getY() - 30,
+                statStyle
+        );
+
+        spdStat = prepareStatLabel(
+                "속도: " + CharacterRecord.CHARACTERS[currentCharacter].getBaseSpeed(),
+                defStat.getX(),
+                defStat.getY() - 30,
+                statStyle
+        );
 
         if (characterSelectionTable.getChildren().size == 9) {
             characterSelectionTable.removeActorAt(3, false);
@@ -174,8 +226,8 @@ public class CharacterSelectionScreen extends BaseScreen {
         characterSelectionTable.addActor(spdStat);
     }
 
-    private Label prepareStatLabel(String text, float x, float y, Skin skin) {
-        Label lbl = new Label(text, skin);
+    private Label prepareStatLabel(String text, float x, float y, Label.LabelStyle style) {
+        Label lbl = new Label(text, style);
         lbl.setAlignment(Align.left);
         lbl.setPosition(x, y);
         return lbl;
@@ -189,14 +241,13 @@ public class CharacterSelectionScreen extends BaseScreen {
 
     @Override
     public void render(float delta) {
-        Gdx.gl.glClearColor( 0, 0, 0, 0 );
-        Gdx.gl.glClear( GL20.GL_COLOR_BUFFER_BIT );
+        Gdx.gl.glClearColor(0, 0, 0, 0);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
         handleCharacterImage();
         handleStatDisplay();
 
         gdxGame.getBatch().begin();
-        //gdxGame.getBatch().draw();
         gdxGame.getBatch().end();
 
         characterSelectionStage.draw();

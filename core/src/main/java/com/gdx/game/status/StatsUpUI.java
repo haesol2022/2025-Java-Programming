@@ -1,5 +1,6 @@
 package com.gdx.game.status;
 
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -37,8 +38,8 @@ public class StatsUpUI extends Window implements ClassSubject, InventorySubject 
     private int bonusSPDPAdded = 0;
     private final int SPDPValInit;
 
-    public StatsUpUI(int nbrLevelUp) {
-        super("stats up", ResourceManager.skin);
+    public StatsUpUI(int nbrLevelUp, BitmapFont koreanFont) {
+        super("스텟 상승", ResourceManager.skin); // 창 제목 한글
         final int pointPerLvl = 5;
         this.maxPoint = nbrLevelUp * pointPerLvl;
 
@@ -53,32 +54,35 @@ public class StatsUpUI extends Window implements ClassSubject, InventorySubject 
         DPVal = DPValInit;
         SPDPVal = SPDPValInit;
 
-        createPointsStatUp();
+        // 한글 폰트를 적용한 LabelStyle
+        Label.LabelStyle labelStyle = new Label.LabelStyle(ResourceManager.skin.get(Label.LabelStyle.class));
+        labelStyle.font = koreanFont;
+
+        createPointsStatUp(labelStyle);
         this.row().padTop(30);
-        createAtkStatUp();
+        createAtkStatUp(labelStyle);
         this.row().padTop(10);
-        createDefStatUp();
+        createDefStatUp(labelStyle);
         this.row().padTop(10);
-        createSpdStatUp();
+        createSpdStatUp(labelStyle);
         this.row().padTop(30);
-        validateBtn = createValidateButton();
+        validateBtn = createValidateButton(koreanFont);
     }
 
-    private void createPointsStatUp() {
-        Label bonusPLabel = new Label("Bonus Points : ", ResourceManager.skin);
-        PValLabel = new Label(String.valueOf(PVal), ResourceManager.skin);
+    private void createPointsStatUp(Label.LabelStyle labelStyle) {
+        Label bonusPLabel = new Label("남은 포인트: ", labelStyle);
+        PValLabel = new Label(String.valueOf(PVal), labelStyle);
 
         this.add(bonusPLabel);
         this.add(PValLabel);
     }
 
-    private void createAtkStatUp() {
-        Label APLabel = new Label("Attack : ", ResourceManager.skin);
-        Label APValLabel = new Label(String.valueOf(APVal), ResourceManager.skin);
-        Label bonusAPAddedLabel = new Label(String.valueOf(bonusAPAdded), ResourceManager.skin);
+    private void createAtkStatUp(Label.LabelStyle labelStyle) {
+        Label APLabel = new Label("공격력: ", labelStyle);
+        Label APValLabel = new Label(String.valueOf(APVal), labelStyle);
+        Label bonusAPAddedLabel = new Label(String.valueOf(bonusAPAdded), labelStyle);
 
         ImageButton btnPlus = new ImageButton(ResourceManager.skin, "plus");
-        //btnPlus.setPosition(this.getWidth() * 5 / 6 - btnPlus.getWidth() / 2, this.getHeight());
         btnPlus.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
@@ -93,7 +97,6 @@ public class StatsUpUI extends Window implements ClassSubject, InventorySubject 
         });
 
         ImageButton btnMinus = new ImageButton(ResourceManager.skin, "minus");
-        //btnMinus.setPosition(this.getWidth() / 6 - btnMinus.getWidth() / 2, this.getHeight());
         btnMinus.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
@@ -112,17 +115,16 @@ public class StatsUpUI extends Window implements ClassSubject, InventorySubject 
         this.add(btnMinus);
         this.add(APValLabel);
         this.add(btnPlus).padRight(10);
-        this.add(createBonusPointAddedLabel());
+        this.add(createBonusPointAddedLabel(labelStyle));
         this.add(bonusAPAddedLabel);
     }
 
-    private void createDefStatUp() {
-        Label DPLabel = new Label("Defense: ", ResourceManager.skin);
-        Label DPValLabel = new Label(String.valueOf(DPVal), ResourceManager.skin);
-        Label bonusDPAddedLabel = new Label(String.valueOf(bonusDPAdded), ResourceManager.skin);
+    private void createDefStatUp(Label.LabelStyle labelStyle) {
+        Label DPLabel = new Label("방어력: ", labelStyle);
+        Label DPValLabel = new Label(String.valueOf(DPVal), labelStyle);
+        Label bonusDPAddedLabel = new Label(String.valueOf(bonusDPAdded), labelStyle);
 
         ImageButton btnPlus = new ImageButton(ResourceManager.skin, "plus");
-        //btnPlus.setPosition(DPValLabel.getX() * 5 / 6 - btnPlus.getWidth() / 2, DPValLabel.getY());
         btnPlus.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
@@ -137,7 +139,6 @@ public class StatsUpUI extends Window implements ClassSubject, InventorySubject 
         });
 
         ImageButton btnMinus = new ImageButton(ResourceManager.skin, "minus");
-        //btnMinus.setPosition(DPValLabel.getX() / 6 - btnMinus.getWidth() / 2, DPValLabel.getY());
         btnMinus.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
@@ -156,17 +157,16 @@ public class StatsUpUI extends Window implements ClassSubject, InventorySubject 
         this.add(btnMinus);
         this.add(DPValLabel);
         this.add(btnPlus).padRight(10);
-        this.add(createBonusPointAddedLabel());
+        this.add(createBonusPointAddedLabel(labelStyle));
         this.add(bonusDPAddedLabel);
     }
 
-    private void createSpdStatUp() {
-        Label SPDPLabel = new Label("Speed: ", ResourceManager.skin);
-        Label SPDPValLabel = new Label(String.valueOf(SPDPVal), ResourceManager.skin);
-        Label bonusSPDPAddedLabel = new Label(String.valueOf(bonusSPDPAdded), ResourceManager.skin);
+    private void createSpdStatUp(Label.LabelStyle labelStyle) {
+        Label SPDPLabel = new Label("속도: ", labelStyle);
+        Label SPDPValLabel = new Label(String.valueOf(SPDPVal), labelStyle);
+        Label bonusSPDPAddedLabel = new Label(String.valueOf(bonusSPDPAdded), labelStyle);
 
         ImageButton btnPlus = new ImageButton(ResourceManager.skin, "plus");
-        //btnPlus.setPosition(SPDPValLabel.getX() * 5 / 6 - btnPlus.getWidth() / 2, SPDPValLabel.getY());
         btnPlus.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
@@ -181,7 +181,6 @@ public class StatsUpUI extends Window implements ClassSubject, InventorySubject 
         });
 
         ImageButton btnMinus = new ImageButton(ResourceManager.skin, "minus");
-        //btnMinus.setPosition(SPDPValLabel.getX() / 6 - btnMinus.getWidth() / 2, SPDPValLabel.getY());
         btnMinus.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
@@ -200,12 +199,15 @@ public class StatsUpUI extends Window implements ClassSubject, InventorySubject 
         this.add(btnMinus);
         this.add(SPDPValLabel);
         this.add(btnPlus).padRight(10);
-        this.add(createBonusPointAddedLabel());
+        this.add(createBonusPointAddedLabel(labelStyle));
         this.add(bonusSPDPAddedLabel);
     }
 
-    private TextButton createValidateButton() {
-        TextButton validateBtn = new TextButton("SAVE", ResourceManager.skin);
+    private TextButton createValidateButton(BitmapFont koreanFont) {
+        TextButton.TextButtonStyle btnStyle = new TextButton.TextButtonStyle(ResourceManager.skin.get(TextButton.TextButtonStyle.class));
+        btnStyle.font = koreanFont;
+
+        TextButton validateBtn = new TextButton("저장", btnStyle);
         validateBtn.setPosition((this.getWidth() - validateBtn.getWidth()) / 2, this.getHeight() / 6);
         validateBtn.setVisible(false);
         validateBtn.addListener(new ClickListener() {
@@ -229,8 +231,8 @@ public class StatsUpUI extends Window implements ClassSubject, InventorySubject 
         return validateBtn;
     }
 
-    private Label createBonusPointAddedLabel() {
-        return new Label("+", ResourceManager.skin);
+    private Label createBonusPointAddedLabel(Label.LabelStyle labelStyle) {
+        return new Label("+", labelStyle);
     }
 
     private void pValChange(boolean inc) {
@@ -255,14 +257,14 @@ public class StatsUpUI extends Window implements ClassSubject, InventorySubject 
 
     @Override
     public void removeAllObservers() {
-        for(InventoryObserver observer: observers) {
+        for (InventoryObserver observer : observers) {
             observers.removeValue(observer, true);
         }
     }
 
     @Override
     public void notify(String value, InventoryObserver.InventoryEvent event) {
-        for(InventoryObserver observer: observers) {
+        for (InventoryObserver observer : observers) {
             observer.onNotify(value, event);
         }
     }
@@ -279,7 +281,7 @@ public class StatsUpUI extends Window implements ClassSubject, InventorySubject 
 
     @Override
     public void notify(String value, ClassObserver.ClassEvent event) {
-        for(ClassObserver observer: classObservers) {
+        for (ClassObserver observer : classObservers) {
             observer.onNotify(value, event);
         }
     }
